@@ -298,8 +298,9 @@ export const portalConfigSchema = z
     timeoutSeconds: z.number().int().min(1).max(120).default(120),
     /** Seconds to leave between two requests. */
     minGapSeconds: z.number().min(0).max(60).default(0),
-    /** The biggest answer it reads, in megabytes: 5 unless it says more (a company's whole board can be bigger). */
-    maxMegabytes: z.number().int().min(1).max(25).default(5),
+    /** The biggest answer it reads, in megabytes: 5 unless it says more (a company's whole board can be bigger).
+     * Raised from 25 to 200 in this fork: a board with full text (Anduril, 2.6k roles) is 47 MB. */
+    maxMegabytes: z.number().int().min(1).max(200).default(5),
     /** Tables for `{name|map:table}` and `map: "table"`. */
     maps: z.record(z.string().regex(/^[A-Za-z][A-Za-z0-9]{0,39}$/), z.record(z.string().max(100), z.string().max(200))).default({}),
     /** How its answers come: JSON, an RSS or Atom feed, or a page with schema.org JobPosting data. */

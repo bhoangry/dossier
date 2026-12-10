@@ -55,7 +55,7 @@ describe("portal configs", () => {
       "search.url: {each} isn't a name a template can use.",
       "search.posting.company.template: {each} isn't a name a template can use.",
     ]);
-    expect(problems({ ...boardsSample, maxMegabytes: 100 })).toEqual([expect.stringMatching(/^maxMegabytes: /)]);
+    expect(problems({ ...boardsSample, maxMegabytes: 201 })).toEqual([expect.stringMatching(/^maxMegabytes: /)]);
   });
 
   it("keeps ids to the shape rows store", () => {
